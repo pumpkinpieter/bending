@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, multicol, hyperref, fvextra, csquotes, wrapfig, minted}
+\usepackage{graphicx}
+
+\hypersetup{
+     colorlinks=true,
+    %hidelinks=true, 
+    linkcolor=blue,
+    citecolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+}
+
+\graphicspath{ {./images/} }
+
+\setlength{\parindent}{0em}
+\setlength{\parskip}{1.1em}
+
+\title{Vector Approach}
+\author{Pieter Vandenberge}
+
+\begin{document}
+\maketitle
+\input{commands.tex}
+
+
+\section{Unbent Fiber}
+\subsection{Model}
+
+We begin with Maxwell's equations
+%
+\begin{align}
+\nabla \times \mathbf{E} & = -\frac{\partial \mathbf{B}}{\partial t} \label{Max1}
+\\
+\nabla \times \mathbf{H} & =  \frac{\partial \mathbf{D}}{\partial t}\label{Max2}
+\end{align}
+%
+and suppose that the fields $D, B$ can be written as:
+%
+$$ \mathbf{D} = \eps \mathbf{E} \;,\; \mathbf{B} = \mu \mathbf{H}$$
+%
+where both $\varepsilon$ and $\mu$ are constant in time and $\mu$ is also assumed to be constant in space. Polarization effects are included in the term $\eps$.
+
+We assumed a time dependence of the form $e^{i\w t}$, and so \ref{Max1} and \ref{Max2} become:
+%
+\begin{align}
+\nabla \times  \mathbf{E} & = -i \w \mu  \mathbf{H} \label{Max1_w} \\  
+\nabla \times  \mathbf{H} & =  i \w \eps  \mathbf{E}. \label{Max2_w}
+\end{align}
+
+At the moment we are not considering bending, so we use Cartesian coordinates and assume our fields propagate in the $z$ direction with a fixed frequency $f$.  We assume our fields follow the ansatz:
+%
+\begin{subequations}
+\label{carestian_ansatz}
+\begin{align}
+\mathbf{E}(x,y,z,t) & = \mbox{Re} \Bpl E(x,y) \, e^{i(\w t - \beta z)} \Bpr\label{Ecart}
+\\
+\mathbf{H}(x,y,z,t) & = \mbox{Re} \Bpl H(x,y) \, e^{i(\w t - \beta z)} \Bpr\label{Hcart}\end{align}
+\end{subequations}
+%
+where $E(x,y)$ and $H(x,y)$ are complex vector valued functions of the form: $$ E(x,y) = \threevecb{E_x(x,y)}{E_y(x,y)}{E_z(x,y)} $$
+and similarly for $H$.
+
+Utilizing the ansatz above and the Cartesian form of the curl, Maxwell's equations determine the following relationships among the components of $E$ and $H$:
+%
+\begin{multicols}{2}
+\begin{subequations}
+\label{big six}
+\begin{align}
+\df[E_z]{y} + i\beta E_y  &= -i\mu\w H_x \label{Hxcart} \\
+%
+-i\beta E_x - \df[E_z]{x} &= -i\mu\w H_y \label{Hycart} \\
+%
+\df[E_y]{x} - \df[E_x]{y} &= -i\mu\w H_z \label{Hzcart}
+\end{align}
+\
+\begin{align}
+\df[H_z]{y} + i\beta H_y  &= i\eps\w E_x \label{Excart} \\
+%
+-i\beta H_x - \df[H_z]{x} &= i\eps\w E_y \label{Eycart} \\
+%
+\df[H_y]{x} - \df[H_x]{y} &= i\eps\w E_z \label{Ezcart}
+\end{align}
+\end{subequations}
+\end{multicols}
+
+\subsection{Derivation of equations}
+
+Denote the transverse portion of a field $F$ by
+%
+\begin{align}
+F_\tv = \twovecb[.1in]{F_x}{F_y}
+\end{align}
+%
+and define the quantity $F^\perp_{\tv}$ by 
+%
+\begin{align}
+F^\perp_\tv := \twovecb[.1in]{F_y}{-F_x}.
+\end{align}
+%
+We have the following definitions of the scalar curl in 2D and the vector operator rot:
+%
+\begin{align}
+\curl{F_\tv} & = \df[F_y]{x} - \df[F_x]{y} \\[.15in]
+\rot{F_z} & = \twovecb{\ds \df[F_z]{y}}{\ds -\df[F_z]{x}}
+\end{align}
+
+We can write the equations in \eqref{big six} in the following way:
+%
+\begin{multicols}{2}
+\begin{subequations}
+\begin{align}
+\twovecb[.12in]{\df[E_z]{y}}{-\df[E_z]{x}} + i \beta \twovecb{E_y}{-E_x} & = -i\mu \w \twovecb{H_x}{H_y} \\[.15in]
+\df[E_y]{x} - \df[E_x]{y} &= -i\mu\w H_z 
+\end{align}
+\
+\begin{align}
+\twovecb[.12in]{\df[H_z]{y}}{-\df[H_z]{x}} + i \beta \twovecb{H_y}{-H_x} & = i\eps \w \twovecb{E_x}{E_y} \\[.15in]
+\df[H_y]{x} - \df[H_x]{y} &= i\eps\w E_z.
+\end{align}
+\end{subequations}
+\end{multicols}
+%
+Using the notation above, these become:
+%
+\begin{multicols}{2}
+\begin{subequations}
+\label{gov eqs}
+\begin{align}
+\rot{E_z} + i \beta \, E^\perp_\tv & = -i\mu \w H_\tv \\[.15in]
+\curl{E_\tv} &= -i\mu\w H_z 
+\end{align}
+\
+\begin{align}
+\rot{H_z} + i \beta \, H^\perp_\tv & = i\eps \w E_\tv \\[.15in]
+\curl{H_\tv} &= i\eps\w E_z.
+\end{align}
+\end{subequations}
+\end{multicols}
+%
+We need the tangential portions of the fields to be continuous at the interface $\Gamma$ between materials.  This tangential part consists of the $z$ components and the tangential part of the transverse components.  Thus we require continuity of $E_z$ and $H_z$ at $\Gamma$ and continuity of the tangential portions of $E_\tv$ and $H_\tv$ at $\Gamma$.  
+
+This yields the following strong formulation of the problem: Find functions $E_z$ and $H_z$, 2D vector fields $E_\tv$ and $H_\tv$ and complex $\beta$ such that the following hold:
+%
+\begin{align}
+\rot{E_z} + i \beta \, E^\perp_\tv & = -i\mu \w H_\tv \qquad x\in\Omega\\[.15in]
+\curl{E_\tv} &= -i\mu\w H_z \qquad x\in\Omega\\[.15in]
+\
+\rot{H_z} + i \beta \, H^\perp_\tv & = i\eps \w E_\tv \qquad x\in\Omega\\[.15in]
+\curl{H_\tv} &= i\eps\w E_z\qquad x\in\Omega \\[.3in]
+\
+H_{z,1} = H_{z,2} \;\; & ,\;\; E_{z,1}  = E_{z,2}  \qquad x\in \Gamma\\[.15in]
+H_{\tv,1} \cdot t = H_{\tv,2} \cdot t  \;\; & ,\;\;  E_{\tv,1} \cdot t  = E_{\tv,2} \cdot t  \qquad x\in \Gamma
+\end{align}
+%
+and the fields and functions satisfy either Dirichlet or Neumann conditions at the computational boundary.  
+
+\subsection{Weak Form}
+
+In creating the weak form of the above problem, we will choose function spaces that enforce the interface conditions on the fields.  To enforce continuity of the longitudinal components we choose $E_z$ and $H_z$ to be in $H^1(\Omega)$, and for tangential continuity of the transverse fields we choose $E_\tv$ and $H_\tv$ to be in $H\curl{(\Omega)}$.  NGSolve uses Nedelec elements to construct $H\curl{(\Omega)}$, and these elements have built in tangential continuity across boundaries.
+
+Let $E,e$ and $H,h$ be the trial functions representing $E_\tv, E_z$ and $H_\tv, H_z$, respectively, from the strong form.  Let $D,d$ and $G,g$ be test functions from the corresponding spaces.  The weak form of the problem is then to find $E,e$ and $Hv, h$ such that the following hold for all choices of $D,d$ and $G,g$ in the space:
+
+\begin{align}
+\int_\Omega \big(e\,\mbox{curl}\big(G\big) +  i \mu \omega H\cdot G\big) \,\mbox{dV} + i \beta \int_\Omega \, E^\perp \cdot G  & = 0 \\[.15in] 
+\int_\Omega g\,\mbox{curl}{E} + i\mu\omega\, hg & = 0\\[.15in]
+\nonumber \\
+\int_\Omega \big( h\,\mbox{curl}\big(D\big) -  i \omega \varepsilon E\cdot D\big) \,\mbox{dV} + i \beta \int_\Omega \, H^\perp \cdot D  & = 0 \\[.15in] 
+\int_\Omega d\,\mbox{curl}{H} - i\omega \varepsilon \, ed & = 0
+\end{align}
+
+Note:  Since the H field is fully continuous we used the space VectorH1 for the transverse H field.  We still utilized $H\curl{(\Omega)}$for the transverse E field.
+
+
+\subsection{Implementation}
+
+We can implement the weak form above in NGSolve by creating large bilinear forms on a compound function space.  We take two copies each of $H^1(\Omega)$ and $H\curl{(\Omega)}$ and form a compound space as the direct product $$V = H\curl \times H^1 \times H\curl \times H^1.$$  A single element $F$ from this space can represent the entire electromagnetic field:  $$ F = [ E_\tv,\, E_z,\, H_\tv,\, H_z] \in V.$$ 
+
+Suppose we have trial function $T = [E, e, H, h]$ and test function $ t = [D, d, G, g]$ drawn from $V$.  We can form two large bilinear forms on $V$ by 
+\begin{align*}
+a(T,t) = & \int_\Omega e\,\mbox{curl}\big(G\big) +  i \mu \omega H\cdot G \\[.05in] 
+ + & \int_\Omega g\,\mbox{curl}{E} + i\mu\omega\, hg \\[.05in]
+ + & \int_\Omega h\,\mbox{curl}\big(D\big) -  i \omega \varepsilon E\cdot D \\[.05in] 
+ + & \int_\Omega d\,\mbox{curl}{H} - i\omega \varepsilon \, ed. 
+\end{align*}
+%
+and 
+%
+\begin{align*}
+b(T,t) = - i \int_\Omega \, E^\perp \cdot G  + H^\perp \cdot D 
+\end{align*}
+%
+We can now state the weak problem as that of finding $T\in V$ such that for all $t\in V$ we have:
+$$a(T,t) = \beta b(T,t).$$
+
+The technique of finite elements finds approximate the solutions to the above above weak form on a finite dimensional subspace of $V$, and in the process translates the weak form to a matrix problem.  Letting $A$ and $B$ be the finite element matrices corresponding to the forms $a$ and $b$ respectively, our approximate solutions correspond to solutions of the generalized eigenvector problem $$ Av = \beta B v $$. 
+
+The python/NGSolve code for this appears below.  Note that we are using a fiber object called $A$ and its associated mesh of the fiber geometry to form our spaces.  We also call our compound function space $EH$ instead of $V$.
+
+\begin{minted}{python}
+TV = ng.HCurl(A.mesh, order=2, type1=True, complex=True)
+Z = ng.H1(A.mesh, order=2, dirichlet='OuterCircle', complex = True )
+
+EH = ng.FESpace([TV, Z, TV, Z])
+
+E,e, H,h = EH.TrialFunction()
+
+D, d, G, g = EH.TestFunction()
+
+Hr, Hy = H[:]
+Gr, Gy = G[:]
+
+Er, Ey = E[:]
+Dr, Dy = D[:]
+
+mu = 1
+w = A.k
+eps = A.N ** 2     # we assume mu0 = eps0 = 1
+
+A0 = ng.BilinearForm(EH, check_unused=False)
+A0 += (e * ng.curl(G) + 1j * mu  * w * H * G) * ng.dx
+A0 += (g * ng.curl(E) + 1j * mu  * w * h * g) * ng.dx
+A0 += (h * ng.curl(D) - 1j * eps * w * E * D) * ng.dx
+A0 += (d * ng.curl(H) - 1j * eps * w * e * d) * ng.dx
+
+A1 = ng.BilinearForm(EH, check_unused=False)
+A1 += -1j * (Ey * Gx - Ex * Gy) * ng.dx  # E^perp dot G
+A1 += -1j * (Hy * Dx - Hx * Dy) * ng.dx  # H^perp dot D
+
+AA = [A0, A1]
+A0.Assemble()
+A1.Assemble()
+
+\end{minted}
+
+With the matrices assembled, we can use Feast to seek solutions.  It is implemented as a method of spectral projector classes, here we use the class SpectralProjNGGeneral:
+
+\begin{minted}{python}
+ctr = 18.50259873  # search center and radius
+rad = .01
+
+npts = 6   # number of points for approximating contour integral
+nspan = 9  # max number of eigenvectors expected
+
+P = SpectralProjNGGeneral(EH, A0.mat, A1.mat, radius=rad, center=ctr, 
+                   npts=npts, rhoinv = .95,
+                   quadrule='ellipse_trapez_shift')
+
+Y = NGvecs(EH, nspan)  # Creates vectors for feast
+Yl = Y.create()
+Y.setrandom(seed=1)
+Yl.setrandom(seed=1)
+
+Z, Y, hist, Yl = P.feast(Y, Yl=Yl, hermitian=False, nrestarts=0, 
+				niterations=20, stop_tol=1e-9)
+
+\end{minted}
+
+\subsection{Results}
+
+We can find both the fundamental and a lower order mode.  More to come.
+
+Also a note: it appears that the $D$ field may have the same continuity (and perhaps differentiability) properties as $H$, ie it is continuous and has continuous normal derivative at the interface.  This would suggest reformulating in terms of $D$.
+
+
+\section{Bent Fiber}
+
+We use cylindrical coordinates of the form $(r, \phi, y)$ and assume $r,y$ form the transverse plane of the fiber.  Propagation occurs azimuthally.  Our ansatz is:
+%
+\begin{subequations}
+\label{cylindrical_ansatz}
+\begin{align}
+\mathbf{E}(r,\phi,y,t) & = \mbox{Re} \Bpl E(r,y) \, e^{i(\w t - \nu \phi} \Bpr
+\\
+\mathbf{H}(r,\phi,y,t) & = \mbox{Re} \Bpl H(r,y) \, e^{i(\w t - \nu \phi)} \Bpr\end{align}
+\end{subequations}
+%
+
+where $E(r,y)$ and $H(r,y)$ are complex vector valued functions in cylindrical coordinates of the form: $$ E(r,y) = \threevecb{E_r(r,y)}{E_\phi(r,y)}{E_y(r,y)} $$
+and similarly for $H$.
+\newpage
+Using this ansatz and the curl operator in cylindrical coordinates, we get the following six equations from \eqref{Max1_w} and \eqref{Max2_w}:
+%
+\begin{multicols}{2}
+\begin{subequations}
+\begin{align}
+\frac{-i\nu}{r} E_y - \df[E_\phi]{y} &= -i\mu\w H_r\\
+%
+\frac{1}{r} \Big[ \df[\big( r E_\phi \big) ]{r} + i\nu E_r \Big] &= -i\mu\w H_y \\
+%
+\df[E_r]{y} - \df[E_y]{r} &= -i\mu\w H_\phi
+\end{align}
+\
+\begin{align}
+\frac{-i\nu}{r} H_y - \df[H_\phi]{y} &= i \eps \w E_r \\
+%
+\frac{1}{r} \Big[ \df[\big( r H_\phi \big) ]{r} + i\nu H_r \Big] &= i\eps\w E_y \\
+%
+\df[H_r]{y} - \df[H_y]{r} &= i\eps\w E_\phi.
+\end{align}
+\end{subequations}
+\end{multicols}
+
+Multiply the top 4 equations by $-r,$ negate the bottom two, and rearrange to get:
+%
+\begin{multicols}{2}
+\begin{subequations}
+\begin{align}
+\df[\big( r E_\phi\big)]{y} + i\nu E_y &= i \mu \w r H_r\\
+%
+-\df[\big( r E_\phi \big) ]{r} - i\nu E_r &= i \mu \w r H_y \\
+%
+\df[E_y]{r} - \df[E_r]{y}  &= i\mu\w H_\phi
+\end{align}
+\
+\begin{align}
+\df[\big( r H_\phi\big)]{y} + i\nu H_y &= -i \eps \w r E_r\\
+%
+-\df[\big( r H_\phi \big) ]{r} - i\nu H_r &= -i \eps \w r E_y \\
+%
+\df[H_y]{r} - \df[H_r]{y} &= - i\eps\w E_\phi.
+\end{align}
+\end{subequations}
+\end{multicols}
+
+This can now be written using the operators from the previous section as:
+%
+\begin{align}
+\rot{\big( r E_\phi \big)} + i \nu \, E^\perp_\tv & = i \mu \w r H_\tv \qquad x\in\Omega\\[.15in]
+\curl{E_\tv} &= i \mu \w H_\phi \qquad x\in\Omega\\[.15in]
+\
+\rot{\big( r H_\phi \big)} + i \nu \, H^\perp_\tv & = -i\eps \w r E_\tv \qquad x\in\Omega\\[.15in]
+\curl{H_\tv} &= i \eps \w E_\phi \qquad x\in\Omega \\[.3in]
+\
+H_{y,1} = H_{y,2} \;\; & ,\;\; E_{y,1}  = E_{y,2}  \qquad x\in \Gamma\\[.15in]
+H_{\tv,1} \cdot t = H_{\tv,2} \cdot t  \;\; & ,\;\;  E_{\tv,1} \cdot t  = E_{\tv,2} \cdot t  \qquad x\in \Gamma
+\end{align}
+%
+\subsection{Weak Form}
+
+The weak form is very similar to the unbent case. We used $H^1(\Omega)$ for the $\phi$ components of the fields $H\curl{(\Omega)}$ for $E_\tv$ to enforce tangential continuity and Vector $H^1(\Omega)$ for $H_\tv$.  
+
+Now the trial functions $E,e$ and $H,h$ represent $E_\tv, E_\phi$ and $H_\tv, H_\phi$, respectively. Again, $D,d$ and $G,g$ are test functions from the corresponding spaces.  The weak form of the problem is to find $E,e$ and $H, h$ such that the following hold for all choices of $D,d$ and $G,g$ in the space:
+
+\begin{align}
+\int_\Omega \big(r e\,\mbox{curl}\big(G\big) -  i \mu \w r H\cdot G\big) \,\mbox{dV} + i \nu\int_\Omega \, E^\perp \cdot G  & = 0 \\[.15in] 
+\int_\Omega g\,\mbox{curl}{E}  i\mu\omega\, hg & = 0\\[.15in]
+\nonumber \\
+\int_\Omega \big(r h\,\mbox{curl}\big(D\big) +  i \omega \varepsilon r E\cdot D\big) \,\mbox{dV} + i \nu \int_\Omega \, H^\perp \cdot D  & = 0 \\[.15in] 
+\int_\Omega d\,\mbox{curl}{H} + i\omega \varepsilon \, ed & = 0
+\end{align}
+
+\subsection{Implementation}
+As in the unbent case, we make two large bilinear forms from the 4 equations, find their matrices, and form the generalized eigenvalue problem.  Code is below.  Note that here we show the use of VectorH1, and this requires a custom curl operator for the compound space.
+
+\begin{minted}{python}
+def curl(F):
+    dF1d1, dF1d2, dF2d1, dF2d2 = ng.grad(F)
+    return dF2d1 - dF1d2
+
+p = 4
+
+TVE = ng.HCurl(A.mesh, order=p, type1=True, complex=True)
+TVH = ng.VectorH1(A.mesh, order=p, type1=True, complex= True)
+Z = ng.H1(A.mesh, order=p+1, dirichlet='bottom|top|left|right', complex = True )
+
+EH = ng.FESpace([TVE, Z, TVH, Z])
+
+E,e, H,h = EH.TrialFunction()
+
+D, d, G, g = EH.TestFunction()
+
+Hr, Hy = H[:]
+Gr, Gy = G[:]
+
+Er, Ey = E[:]
+Dr, Dy = D[:]
+
+mu = 1
+w = A.k
+eps = A.N ** 2     # we assume mu0 = eps0 = 1
+
+A0 = ng.BilinearForm(EH, check_unused=False)
+A0 += r * (e * curl(G) - 1j * mu  * w * H * G) * ng.dx
+A0 +=     (g * ng.curl(E) - 1j * mu  * w * h * g) * ng.dx
+A0 += r * (h * ng.curl(D) + 1j * eps * w * E * D) * ng.dx
+A0 +=     (d * curl(H) + 1j * eps * w * e * d) * ng.dx
+
+A1 = ng.BilinearForm(EH, check_unused=False)
+A1 += -1j * R * (Ey * Gr - Er * Gy) * ng.dx
+A1 += -1j * R * (Hy * Dr - Hr * Dy) * ng.dx
+
+
+AA = [A0, A1]
+A0.Assemble()
+A1.Assemble()
+
+\end{minted}
+
+The implementation of FEAST is identical to the unbent case.
+
+\subsection{Results}
+
+We are able to find bent fundamental mode.  More results to come.
+
+\section{PML}
+
+We have implemented a square PML for the bent case on the same principle behind its prior use: outside of the region for which the material properties are changing, $H_y$ solves the separable PDE:
+%
+\begin{align}
+\frac{1}{r}\frac{\partial }{\partial r}\big(r \frac{\partial H_y}{\partial r}\big) + \frac{\partial^2 H_y }{\partial y^2}  + \big(k^2 - \frac{\nu^2}{r^2} \big) H_y = 0.
+\end{align}
+
+By inspection of the separated solution, the radial part is Bessel like and the $y$ part is complex exponential.  We thus used a PML on the radial part appropriate for Bessel's solutions and on the $y$ part appropriate for complex exponentials.  
+
+It has been observed that this PML causes decay in the other components of the fields as well, though further investigation is needed.
+
+
+
+
+
+
+
+\end{document}

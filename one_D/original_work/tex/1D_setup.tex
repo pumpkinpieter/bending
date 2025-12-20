@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amsfonts }
+
+\begin{document}
+\section{Setup}
+We seek to solve the Helmholtz equation
+
+\begin{equation}\label{Helmholtz}
+\Delta u + k^2n^2 u = \beta ^2 u
+\end{equation} 
+on a domain $\Omega\subset \mathbb{R}^2$ representing a cross section a fiber, with boundary conditions that ensure that $u$ decays exponentially as $r = \sqrt{x^2 + y^2}$ increases.  The refractive index $n$ is  of the form
+
+\begin{equation}
+n(r) = \begin{cases} 
+      n_1(r) & r\leq R_0 \\
+      n_0 & r > R_0
+   \end{cases}
+\end{equation}
+with $n_0$ constant beyond the fixed radius $R_0$. The fiber runs longitudinally in the $z$ direction.  
+
+We then assume the fiber is bent (in the $xz$ plane) into a circle of radius $R$. This alters the refractive index (in the parts of the domain of $n$ that model the fiber) according to:
+\begin{align}\label{nmaterial}
+n_{\mbox{material}} = n \Big[ 1 - \frac{n^2x}{2R}c\big]\\ 
+\mbox {where}\; c = P_{12} - \nu(P_{11} + P_{12}).  \nonumber
+\end{align}
+This is equation 2 in Schermer and Cole.  Accordingly, equation \ref{Helmholtz} has become
+
+\begin{equation}\label{H_mat}
+\Delta u + k^2 n_{\mbox{material}}^2 u = \beta ^2 u.
+\end{equation} 
+
+In order to restore the linear direction of propagation, Schermer and Cole perform a change of coordinates, mapping the circularly bent fiber to a straight fiber.  The transformation is given by
+\begin{align}
+x & = R\ln\Big(\frac{\rho}{R}\Big)\\
+z & = R \cdot \phi,
+\end{align}
+see figure 1 in [S, C].  This same transformation is viewed as a conformal mapping in [H, H] on page 76.  Applying this transformation to \ref{H_mat}, we get
+\
+\begin{equation}\label{H_mat_mapped}
+\Delta u + k^2 n_{\mbox{material}}^2 \big(\exp \Big(\frac{x}{R}\Big)\big)^2 u = \beta ^2 u,
+\end{equation}
+where the exponential term arises as the square magnitude of the inverse Jacobian of the mapping.  
+
+Schermer and Cole view this as multiplying the refractive index in equation \ref{nmaterial} by $\exp\big(\frac{x}{R}\big)$, which they estimate as $1 + x/R$. They then estimate the result to first order, yielding the transformed refractive index function
+$$ n' = n \Big( 1 + \frac{x}{R_{\mbox{eff}}}\Big)$$
+where 
+$$R_{\mbox{eff}} = \frac{R}{1 - \frac{n^2}{2}c}.$$
+
+We therefore seek to solve equation \ref{Helmholtz} with $n'$ in place of $n$, i.e.:
+
+\begin{equation}\label{H_final}
+\Delta u + k^2n^2 \Big(1+ \frac{x}{R_{\mbox{eff}}}\Big)^2 u = \beta ^2 u.
+\end{equation} 
+
+\section{Question}
+
+It appears that we should be solving our PDE with the squared refractive index function seen in \ref{H_final}.  For our 1-D problem, it seems like we were solving this without the square, i.e. by just multiplying by $ 1 + x/R_{\mbox{eff}}.$  Is this the correct?
+
+If we include the square, the later $V$ function would seem to become a piecwise quadratic function, and then the analysis using Airy functions doesn't seem to hold.
+
+\section{References}
+
+
+[S,C] R. T. Schermer and J. H. Cole, "Improved Bend Loss Formula Verified for Optical Fiber by Simulation and Experiment," in IEEE Journal of Quantum Electronics, vol. 43, no. 10, pp. 899-909, Oct. 2007, doi: 10.1109/JQE.2007.903364.
+
+[H,H] M. Heiblum and J. Harris, "Analysis of curved optical waveguides by conformal transformation," in IEEE Journal of Quantum Electronics, vol. 11, no. 2, pp. 75-83, February 1975, doi: 10.1109/JQE.1975.1068563.
+
+\end{document}

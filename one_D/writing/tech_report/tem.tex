@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, graphicx}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\graphicspath{ {./images/} }
+
+\setlength{\parindent}{3em}
+\setlength{\parskip}{1em}
+
+
+\begin{document}
+
+\noindent Project: Novel Methods in Optical Fiber Bend Loss Calculations \\
+Scholar: Pieter Vandenberge\\
+Mentor: Jacob Grosek\\
+Program: Directed Energy\\
+School: Portland State University\\
+
+\begin{abstract}
+We describe a novel method of calculating bend loss in optical fibers.  After pointing to existing issues with current methods, we detail the issues and progress in the implementation of the new method.  We show that our novel method is currently able to reproduce analytic results only partially, and that more work is needed to achieve convergence.  
+\end{abstract}
+
+
+\section{Introduction}
+The Air Force desires the ability to amplify lasers.  Optical fiber amplifiers play a key role in this process.  Their length dictates that they must be coiled or wrapped, which naturally entails bending the fiber.  This bending can lead to power loss, but also has beneficial effects.  These include clarifying the laser signal carried by large mode area fibers, and since these types of fibers are often used for overcoming obstacles to power generation, this effect is quite desirable.  The specific method by which this refinement is thought to occur is a differential loss of energy across the modes of the signal, loss caused by the bending of the fiber. Therefore, it is important to be able to quantify bend loss and to distinguish the point at which it moves from being beneficial to causing unacceptable power loss.
+
+Current methods for calculating bend loss rely on unquantified assumptions and are sensitive to where the user sets the computational boundary. The standard method finds the modes using a finite difference method (with Dirichlet boundary conditions), then propagates this mode through the fiber using the Beam Propagation Method.  The loss is then inferred from the mode profile at the end of the propagation [2].  Currently there has been no demonstration of numerical convergence of this method, nor has there been quantification of sources of error (discretization error, computational error in BPM).  Thus, current bend loss results may include unidentified and unquantified errors, rendering them untrustworthy.
+
+We have recently developed a novel method for finding modes and propagation constants (a mode-finder) [3].  Rather than send these modes through a propagation method, we seek to extend the mode-finder to find the losses directly from the mode profile by altering the differential equation it is solving.  
+ 
+We believe there are several benefits to this approach.  Principally, it obviates the need for a propagation step, thereby removing a significant opportunity for numerical error and saving a good deal of time.  Additionally, results of the novel method can be checked for convergence quickly and along several axes of interest, including by refinement of mesh, increase of polynomial degree, and variation of boundary placement.  
+
+This last point is of critical importance, as work by our group has found that altering the computational boundary dramatically varies the losses found by the standard methods.  We hope to show that the novel method produces losses that are ultimately independent of boundary placement after a certain radius.  This would lend much to the validity of such results which is lacking for results from the current standard method.
+
+\section{Experiment}
+
+To extend our mode-finder in the manner described above, it was necessary to change the differential equation we were investigating from the transverse Helmholtz equation:
+\begin{align}
+\Delta_{\perp}u + \big(k_0^2n^2 - \beta^2\big) u = 0
+\end{align}
+to the ``Bessel type'' equation:
+\begin{align}
+\frac{\partial^2 u}{\partial r^2} + \frac{1}{r} \frac{\partial u}{\partial r} + \frac{\partial^2 u}{\partial^2 y} + \big(k_0^2n^2 - \frac{\nu ^ 2}{r ^ 2}\big) u = 0
+\end{align}
+which occurs due to a change from Cartesian to Cylindrical coordinates.  In addition to this, we must alter the boundary conditions we use from those required for finding guided and lossy modes satisfying the Helmholtz equation (PML, exponentially decaying) to yet-to-be-determined boundary conditions that would allow us to find lossy modes solving Bessel's equation.
+
+In order to gain insight into what boundary conditions should be imposed, and additionally to have a set of data with which to verify our results, we decided to study a lower dimensional version of our problem for which Bessel's equation 
+\begin{align}
+\frac{\partial^2 u}{\partial r^2} + \frac{1}{r} \frac{\partial u}{\partial r} + \big(k_0^2n^2 - \frac{\nu ^ 2}{r ^ 2}\big) u = 0 \label{bessels}
+\end{align}
+fully describes the modes.  This equation has well-studied, widely implemented solutions: Bessel's functions of the first and second kind $J_\nu(r), Y_\nu(r)$ and the associated Hankel functions $H^{(1)}_\nu(r), H^{(2)}_\nu(r)$.
+
+Equation (\ref{bessels}) determines the transverse modes of the bent slab waveguide (figure (\ref{slab})) propagating in the azimuthal direction with propagation constant $\nu$[1].  The transverse direction of this waveguide is one dimensional, hence we often refer to this as the 1-D version of our problem.  Without including any non-linear effects on the refractive index $n$ (i.e. assuming it is piecewise constant), it is possible to find analytic expressions for the modes by matching the values and derivatives of the solutions to Bessel's equation at the interfaces of each region. We must however restrict our model to avoid both non-physical outcomes and a continuum of solutions.  
+
+This entails first requiring that the solution on the inside of the bend is Bessel's function of the first type, since the second type has an infinite discontinuity at the origin and hence is non-physical.  The second restriction is to pick a particular solution in the outer region, and following Marcuse we take this to be the second Hankel function [1].  The reasons for this choice are not yet satisfactorily understood, and bear further research.  The choice of model is shown in figure \ref{model}.
+
+With the model determined, we then performed the following steps:
+\begin{enumerate}
+\item Determine parameters associated with fiber of interest: wavelength, radius, refractive index profile, bend radius etc.
+\item Find analytic modes and propagation constants for this fiber by matching values and derivatives of the model at the interfaces of the regions.  Repeat for several modes and for several bend radii.
+\item Decide on boundary conditions for problem, implement them in our mode-finder, and attempt to recover the analytic modes and propagation constants we found above.
+\item Refine boundary conditions until our mode-finder recovers the modes accurately, concurrently testing for convergence and sensitivity to the computational boundary.
+\end{enumerate}
+The results follow in the next section.  For step 2 above, the need for both values and derivatives to match at the two interfaces led to four equations with the four unknowns being the model coefficients $A_0, B_0, A_1, B_1.$  To have non-zero solutions, the associated determinant must vanish; this determinant being a function of $\nu$ implied we found both the propagation constants and the (non-trivial) modes we sought.
+
+\section{Data/Results}
+
+To find the analytic solutions it was necessary to utilize an implementation of the Bessel functions that allowed for complex valued orders ($\nu$s).  Initially we used our own implementation of the functions before turning to the Wolfram language for a more robust version [4].  The initial restrictions of our implementation led us to choose rather unrealistic parameter values, though we now could move beyond this.
+ 
+\subsection{Parameters}
+We chose core index of refraction as $n_1= 1.48,$ and cladding index as $n_2=1.45.$  We set the core radius of the slab to be $r=2.6$ meters, the wavelength to be $\lambda= \frac{\pi}{2}$ and the bend radius to be 400 times the core radius. At these values the waveguide supported a fundamental and one higher order guided mode in its unbent state.
+
+\subsection{Analytic Results}
+At this bend radius, we found the propagation constant for the fundamental mode to be $$\nu_{fund} = 6139.875795323577-2.4009028\cdot10^{-9}\,\mbox{i}$$
+and for the higher order mode to be
+$$ \nu_{hom} = 
+6088.081875484456-0.0159438\,\mbox{i}.$$
+These were founding using Scipy's root solver scipy.optimize.newton on the determinant of the matching matrix generated by matching the model and its derivatives at the interfaces of the materials.  The digits displayed represent the the stabilized values after smaller and smaller tolerances were passed to the root solver.  The associated mode profiles are seen in figures (\ref{an_fund}) and (\ref{an_hom}).
+
+\subsection{Boundary Conditions}
+We placed zero value (Dirichlet) conditions at the left boundary of the domain.  Although technically non-zero in this region except at the origin of bending, the modes we later found analytically had magnitude below machine epsilon not far left of the core area, suggesting that setting Dirichlet conditions there for our numerical model might enable it to recover the correct modes regardless of this detail.  This enabled us to save computational space by not taking the domain all the way to the center of curvature.  
+
+For the right boundary we utilized the condition
+
+$$u'(r) = -\big(\mbox{i} + \frac{1}{2r}\big)u(r)$$
+which is satisfied by the asymptotic behavior of $H_\nu^{(2)}(r)$ but not $H_\nu^{(1)}(r),$ and which we had shown would force the solver to choose only solutions that matched our model in that region (assuming that the behavior region was in the asymptotic regime of the functions).  
+
+Several other boundary conditions were attempted that did not perform well, detailed in the experimental notebooks.
+
+\subsection{Numerical Results and Observations}
+
+Modes found by the numerical method with the above boundary conditions can be seen in figures (\ref{num_fund}) and (\ref{num_hom}).  Propagation constants associated with these plots are:
+$$\tilde{\nu}_{fund} = 6139.87579532-4.04932563\cdot10^{-9}\,\mbox{i}$$
+and
+$$\tilde{\nu}_{hom} = 6088.07375841-0.02792815\,\mbox{i}.$$
+However, these do not represent converged values, as will be discussed.
+
+\section{Discussion} 
+
+As of this writing, we have observed that our numerical method is able to accurately capture the mode profiles in the core region and real part of the propagation constants reliably.  However, the larger mode profile contains oscillations in the numerical results that are not present in the analytic results, and the imaginary parts of the numerically recovered propagation constants do not converge to the analytic versions by any variation of parameters we have yet found.
+
+In particular, the imaginary components spoken of above are sensitive not only to moving the boundary far to the right (which might be expected to improve them) but also to small local movements of the right boundary, for which changes the imaginary component seems to oscillate roughly around the correct value.  
+
+Ultimately, it may be necessary leave behind the pursuit of a simple condition that can recover our analytic examples and instead utilize a Perfectly Matched Layer or other such advanced type boundary condition to achieve correct and convergent results.  The novel mode-finder makes use of a frequency dependent PML, and we plan on trying this method on the present problem.  
+
+Future work in the near term will be focused on improving our understanding of the current model and seeing what, if any, convergence properties it has, and from this attempting to refine the boundary condition to help achieve correct results.  This will be fairly brief, as ultimately we hope to implement a full transverse bend loss finder, for which we would need to seek more subtle boundary conditions in any case.
+
+Following this, we plan on implementing the full transverse solver.  We already are able to modify the necessary integration by parts, and the ``Bessel type'' equation we will solve is separable.  This bodes well for future work, however, the boundary condition question in the full model is considerable.  
+
+\section{References}
+
+[1] D. Marcuse, Light Transmission Optics, 2nd ed. New York: Van Nostrand Reinhold, 1982, pp. 406–414.
+
+\noindent [2] R. T. Schermer and J. H. Cole, "Improved Bend Loss Formula Verified for Optical Fiber by Simulation and Experiment," in IEEE Journal of Quantum Electronics, vol. 43, no. 10, pp. 899-909, Oct. 2007, doi: 10.1109/JQE.2007.903364.
+
+\noindent [3] Jay Gopalakrishnan, Benjamin Quanah Parker and Pieter Vandenberge, “Computing leaky modes of optical fibers using a FEAST algorithm for polynomial eigenproblems.” Manuscript submitted for publication.
+
+\noindent [4] Wolfram Research, Inc. (www.wolfram.com), Wolfram Programming Lab, Champaign, IL (2021).
+
+  
+\begin{figure}[p]
+\includegraphics[width=\textwidth]{slab.png}
+\caption{Bent slab waveguide with coordinate system. Modes are polarized in the $y$ direction, vary in $r$ direction and propagate in the $\phi$ direction.}
+\label{slab}
+\end{figure}
+
+\begin{figure}[p]
+\includegraphics[width=\textwidth]{model.png}
+\caption{Overhead ($r,\phi$ transverse) view of above waveguide.  Model inside core, outside of bend and inside of bend are shown.}
+\label{model}
+\end{figure}
+
+\begin{figure}[p]
+\includegraphics[width=.9\textwidth]{an_fund.png}
+\caption{Analytic version of the fundamental mode under bending.}
+\label{an_fund}
+\end{figure}
+
+\begin{figure}[p]
+\includegraphics[width=.9\textwidth]{num_fund.png}
+\caption{Numerical version of the fundamental mode under bending.}
+\label{num_fund}
+\end{figure}
+
+\begin{figure}[p]
+\includegraphics[width=.9\textwidth]{an_hom.png}
+\caption{Analytic version of the higher order mode under bending.}
+\label{an_hom}
+\end{figure}
+
+\begin{figure}[p]
+\includegraphics[width=.9\textwidth]{num_hom.png}
+\caption{Numerical version of the higher order mode under bending.}
+\label{num_hom}
+\end{figure}
+
+ 
+\end{document}

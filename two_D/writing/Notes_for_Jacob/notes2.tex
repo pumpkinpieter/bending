@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, multicol, hyperref, csquotes, wrapfig}
+\usepackage{IEEEtrantools}
+\usepackage{graphicx}
+
+\hypersetup{
+     colorlinks=true,
+    %hidelinks=true, 
+    linkcolor=blue,
+    citecolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+}
+
+\graphicspath{ {./images/} }
+
+\setlength{\parindent}{0em}
+\setlength{\parskip}{1.1em}
+
+
+\begin{document}
+
+\input{commands.tex}
+
+\section{Definitions}
+
+Suppose we have two coordinate systems $(x, y, z)$ and $(x',y',z')$ on $\mathbb{R}^3$ where
+%
+\begin{align*}
+x & = x(x',y',z')\\
+y & = y(x',y',z')\\
+z & = z(x',y',z')
+\end{align*}
+%
+and analogously 
+%
+\begin{align*}
+x' & = x'(x,y,z)\\
+y' & = y'(x,y,z)\\
+z' & = z'(x,y,z).
+\end{align*}
+
+Let $u$ be a function on defined on the coordinates $(x,y,z)$ and define $u'$ on the primed coordinates by $$ u'(x',y',z') = u(x(x',y',z'),\, y(x',y',z'),\, z(x',y',z')).$$ 
+
+We will often use the compact notation $$\df{x} := u_{x},\quad \ddfmx{x}{y} := u_{xy}.$$
+Note the reversed order of mixed partial derivatives.
+
+\section{Transformations}
+
+Suppose our unprimed coordinates correspond to standard cartesian coordinates.  We wish to transform the Laplacian of $u$ in cartesian coordinates $$\Delta u = u_{xx} + u_{yy} + u_{zz}$$ to an expression for $u'$ in terms of primed coordinates.  The approach that follows uses repeated chain rules.  One may also approach it in terms of mappings and compositions with mappings, in which case I believe Christoffel symbols would give the result most directly.
+
+Note that you could skip to the final result of the section if you believe the process.  There is one tricky part which I go into in some detail on how to take derivatives in unprimed coordinates of $u'_{x'}$.
+
+The expressions for the first partial derivatives of $u$ in terms of $u'$ and primed coordinates are:
+
+\begin{align}
+\df{x} & = \chain[u']{x'}{x} + \chain[u']{y'}{x} + \chain[u']{z'}{x}\\[.02in]
+\df{y} & = \chain[u']{x'}{y} + \chain[u']{y'}{y} + \chain[u']{z'}{y}\\[.02in]
+\df{z} & = \chain[u']{x'}{z} + \chain[u']{y'}{z} + \chain[u']{z'}{z}.
+\end{align}
+or in our more compact notation
+\begin{align}
+u_x = u'_{x'}x'_x + u'_{y'}y'_x + u'_{z'}z'_x\\
+u_y = u'_{x'}x'_y + u'_{y'}y'_y + u'_{z'}z'_y\\
+u_z = u'_{x'}x'_z + u'_{y'}y'_z + u'_{z'}z'_z
+\end{align}
+
+To find the second partial (unmixed) derivatives, we will need to apply partial derivatives in unprimed coordinates to derivatives of $u'$ in terms of primed coordinates.  As an example, suppose we want to find
+$$\df[]{x}\df[u']{x'}.$$   The expression $\df[u']{x'}$ is a function of the primed coordinates, so we temporarily denote this by $$ \df[u']{x'} : = v'.$$  Using this in the prior expression we get:
+\begin{align}
+\df[]{x}\df[u']{x'} & = \df[v']{x} \\[.02in]
+ & = \chain[v']{x'}{x} + \chain[v']{y'}{x} + \chain[v']{z'}{x}\\[.02in]
+  & = \ddf[u']{x'} \df[x']{x} + \ddfmx[u']{x'}{y'} \df[y']{x} + \ddfmx[u']{x'}{z'} \df[z']{x}.
+\end{align}
+
+Translating this to compact notation we get:
+%
+\begin{align}
+u'_{x'x} = u'_{x'x'}x'_x + u'_{x'y'}y'_x + u'_{x'z'}z'_x
+\end{align}
+
+We now return to finding the second partial derivatives.  For$\ddf{x}$, we have
+
+\begin{align}
+\df[]{x}\df{x} & =\df[]{x}\Big( \chain[u']{x'}{x} + \chain[u']{y'}{x} + \chain[u']{z'}{x} \Big)\\[.02in]
+& = \df[]{x}\df[u']{x'} \df[x']{x} + \df[u']{x'} \ddf[x']{x} \nonumber \\[.02in]
+& + \df[]{x}\df[u']{y'} \df[y']{x} + \df[u']{y'} \ddf[y']{x} \nonumber \\[.02in]
+& + \df[]{x}\df[u']{z'} \df[z']{x} + \df[u']{z'} \ddf[z']{x}. \nonumber
+\end{align}
+
+The right most column of the expression above can be written in our compact notation as  $$u'_{x'} x'_{xx} + u'_{y'} y'_{xx} + u'_{z'} z'_{xx}.$$
+
+The left most column can be written as
+$$ u'_{x'x}x'_x + u'_{y'x} y'_x + u'_{z'x} z'_x $$
+%
+which expands to:
+%
+\begin{IEEEeqnarray*}{RCRR}
+                                               &   &   & \big(  u'_{x'x'}x'_x + u'_{x'y'}y'_x + u'_{x'z'}z'_x\big) x'_x\\[.02in]
+%
+u'_{x' x}x'_x + u'_{y' x}y'_x + u'_{z' x}z'_x  & = & + & \big(  u'_{y'x'}x'_x + u'_{y'y'}y'_x + u'_{y'z'}z'_x\big) y'_x \\[.02in]
+% 
+                                               &   & + & \big(  u'_{z'x'}x'_x + u'_{z'y'}y'_x + u'_{z'z'}z'_x\big) z'_x.
+\end{IEEEeqnarray*}
+
+\section{Expressions for Second Derivatives}
+
+Combining the above, for the first term $u_{xx}$ we get
+%
+\begin{IEEEeqnarray}{RCCLL}
+         &    &   & \big(  u'_{x'x'}x'_x + u'_{x'y'}y'_x + u'_{x'z'}z'_x\big) x'_x   & \\[.02in]
+ u_{xx}  & =  & + & \big(  u'_{y'x'}x'_x + u'_{y'y'}y'_x + u'_{y'z'}z'_x\big) y'_x + & \big (u'_{x'} x'_{xx} + u'_{y'} y'_{xx} + u'_{z'} z'_{xx}\big ).\\[.02in]
+         &    & + & \big(  u'_{z'x'}x'_x + u'_{z'y'}y'_x + u'_{z'z'}z'_x\big) z'_x.  &
+\end{IEEEeqnarray}
+
+Repeating the process for $u_{yy}$ and $u_{zz}$ we get
+%
+\begin{IEEEeqnarray}{RCCLL}
+         &    &   & \big(  u'_{x'x'}x'_y + u'_{x'y'}y'_y + u'_{x'z'}z'_y\big) x'_y   & \\[.02in]
+ u_{yy}  & =  & + & \big(  u'_{y'x'}x'_y + u'_{y'y'}y'_y + u'_{y'z'}z'_y\big) y'_y + & \big (u'_{x'} x'_{yy} + u'_{y'} y'_{yy} + u'_{z'} z'_{yy}\big ).\\[.02in]
+         &    & + & \big(  u'_{z'x'}x'_y + u'_{z'y'}y'_y + u'_{z'z'}z'_y\big) z'_y  &
+\end{IEEEeqnarray}
+%
+and
+\begin{IEEEeqnarray}{RCCLL}
+         &    &   & \big(  u'_{x'x'}x'_z + u'_{x'y'}y'_z + u'_{x'z'}z'_z\big) x'_z   & \\[.02in]
+ u_{zz}  & =  & + & \big(  u'_{y'x'}x'_z + u'_{y'y'}y'_z + u'_{y'z'}z'_z\big) y'_z + & \big (u'_{x'} x'_{zz} + u'_{y'} y'_{zz} + u'_{z'} z'_{zz}\big ).\\[.02in]
+         &    & + & \big(  u'_{z'x'}x'_z + u'_{z'y'}y'_z + u'_{z'z'}z'_z\big) z'_z.  &
+\end{IEEEeqnarray}
+
+\section{Simplification}
+
+For our case, our coordinate transformation only involves the $x,z$ and $x',z'$ coordinates, and $y'=y$.  So all terms where either $y$ or $y'$ appears with any other coordinate goes to zero in the expressions in the previous section.  This leaves:
+
+\begin{IEEEeqnarray*}{RCCL}
+         &    &   & \big(  u'_{x'x'}x'_x  + u'_{x'z'}z'_x\big) x'_x \\[.02in]
+ u_{xx}  & =  & + & \big (u'_{x'} x'_{xx} + u'_{z'} z'_{xx}\big ) \\[.02in]
+         &    & + & \big(  u'_{z'x'}x'_x  + u'_{z'z'}z'_x\big) z'_x, 
+\end{IEEEeqnarray*}
+\begin{IEEEeqnarray*}{RCCLL}
+ u_{yy}  & = u'_{y'y'},  
+ \end{IEEEeqnarray*}
+%
+and
+\begin{IEEEeqnarray*}{RCCLL}
+         &    &   & \big( u'_{x'x'}x'_z    + u'_{x'z'}z'_z\big) x'_z   & \\[.02in]
+ u_{zz}  & =  & + & \big( u'_{x'}  x'_{zz} + u'_{z'}  z'_{zz}\big ).\\[.02in]
+         &    & + & \big( u'_{z'x'}x'_z    + u'_{z'z'}z'_z\big) z'_z.  &
+\end{IEEEeqnarray*}
+%
+If we assume the equality of mixed partials then we can write the Laplacian as
+%
+\begin{align}
+u_{xx} + u_{yy} + u_{zz} & = u'_{x'x'} \big [ (x'_x)^2 + (x'_z)^2 \big ] + u'_{y'y'} + u'_{z'z'} \big [ (z'_x)^2 + (z'_z)^2 \big ] \\[.02in]
+                         & + 2 u'_{x'z'} \big [ z'_x x'_x + z'_z x'_z \big] + u'_{x'} \big [x'_{xx} + x'_{zz} \big ]
+                           + u'_{z'} \big [ z'_{xx} + z'_{zz} \big ].
+\end{align}
+For the purposes of our problem, it's actually easier to use the reverse version of the above:
+%
+\begin{align}
+\label{eq}
+u'_{x'x'} + u'_{y'y'} + u'_{z'z'} & = u_{xx} \big [ (x_{x'})^2 + (x_{z'})^2 \big ] + u_{yy} + u_{zz} \big [ (z_{x'})^2 + (z_{z'})^2 \big ] \nonumber \\[.02in]
+                         & + 2 u_{xz} \big [ z_{x'} x_{x'} + z_{z'} x_{z'} \big] + u_{x} \big [x_{x'x'} + x_{z'z'} \big ]
+                           + u_{z} \big [ z_{x'x'} + z_{z'z'} \big ].
+\end{align}
+
+The above is what we'll use to finish the problem.
+
+\section{Mapping}
+
+Now comes our mapping.  In the notes, our original cartesian coordinates were labeled as $X,Y,Z$ and our primed coordinates were labeled $x_2,y_2,z_2$.  I'm going to keep using the convention here, so the mappings we are interested in are:
+
+\begin{multicols}{2}
+\begin{align*}
+x' & = R \ln \Big ( \frac{\sqrt{x^2 + z^2}}{R}\Big ) \\[.03in]
+z' & = R \tan^{-1}\Big ( \frac{z}{x} \Big )
+\end{align*}
+\
+\begin{align*}
+x & = R e^{(\frac{x'}{R})}\cos \frac{z'}{R}\\[.02in]
+z & = R e^{(\frac{x'}{R})}\sin \frac{z'}{R}.
+\end{align*}
+\end{multicols}
+
+The second mapping can be seen as setting $x$ to the real part and $z$ to the imaginary part of the analytic function $$w = R e^{\frac{w'}{R}}$$ This then gives us that $x_{z'} = z_{x'}$ and $ x_{x'} = -z_{z'}$ by the Cauchy-Riemann equations.  Furthermore, both $x$ and $z$ are harmonic functions so they satisfy $$x_{x'x'} + x_{z'z'} = 0$$ and $$z_{x'x'} + z_{z'z'} = 0.$$  
+
+Using the above results we can see that all terms in the last line of equation \eqref{eq} go to zero, leaving us with
+\begin{align}
+u'_{x'x'} + u'_{y'y'} + u'_{z'z'} & = u_{xx} \big [ (x_{x'})^2 + (x_{z'})^2 \big ] + u_{yy} + u_{zz} \big [ (z_{x'})^2 + (z_{z'})^2 \big ].
+\end{align}
+Note too that we wouldn't have needed to assume the equality of mixed partials to get this result.
+
+The bracketed terms above are both equal to $e^{(\frac{2x'}{R})}.$  Since $u_{yy} = u'_{y'y'}$ we then get 
+\begin{align}
+u'_{x'x'} + u'_{z'z'} & = e^{(\frac{2x'}{R})} \big [ u_{xx} + u_{zz}  \big ].
+\end{align}
+
+from which we have
+\begin{align}
+\Delta u = u_{xx} + u_{yy} + u_{zz} = e^{(\frac{-2x'}{R})} u'_{x'x'} + u'_{y'y'} + e^{(\frac{-2x'}{R})} u'_{z'z'} .
+\end{align}
+
+\section{Helmholtz}
+
+We are essentially done.  We had the Helmholtz on our unprimed coordinates 
+\begin{align*}
+\Delta u + k_0^2 n^2u = 0
+\end{align*}
+
+which now becomes, after using our expression for the Laplacian and multiplying by the exponential:
+\begin{align*}
+u'_{x'x'} + e^{(\frac{2x'}{R})} u'_{y'y'} + u'_{z'z'} + k_0^2n^2 e^{(\frac{2x'}{R})} u' = 0
+\end{align*}
+
+Then using the ansatz in Jay's notes gives the beta term:
+\begin{align*}
+u'_{x'x'} + e^{(\frac{2x'}{R})} u'_{y'y'} + \big( k_0^2n^2 e^{(\frac{2x'}{R})} - \beta^2 \big)u' = 0
+\end{align*}
+
+\section{Tilde part}
+
+Next Jay gives a way to remove the exponential term from the second derivative in y without effecting the rest of the equation.  This is by the mapping
+\begin{multicols}{2}
+\begin{align*}
+x' & = x \\[.03in]
+y' & = e^{(\frac{-x}{R})} y
+\end{align*}
+\
+\begin{align*}
+x & = x'\\[.02in]
+y & = e^{(\frac{x'}{R})}y'.
+\end{align*}
+\end{multicols}
+
+Defining 
+
+
+
+
+
+
+
+\end{document}

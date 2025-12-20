@@ -1,0 +1,48 @@
+% Displaystyle
+
+\newcommand{\ds}{\displaystyle}
+% Hyperref return
+
+\newcommand{\goback}{\Acrobatmenu{GoBack}{($\uparrow$)}}
+
+% Constants
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\w}{\omega}
+
+% Transverse subscript
+
+\newcommand{\tv}{{\scriptscriptstyle \text{tv}}}
+\newcommand{\sss}{\scriptscriptstyle}
+
+% Differential commands
+
+\newcommand{\dvar}[1]{\frac{\partial}{\partial #1}}
+\newcommand{\df}[2][u]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ddf}[2][u]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\ddfmx}[3][u]{\frac{\partial^2 #1}{\partial #2 \partial #3}}
+
+\newcommand{\bess}[2][u]{\frac{\partial^2 #1}{\partial #2^2} + \frac{1}{#2}\frac{\partial #1}{\partial #2}}
+
+\newcommand{\rot}[1]{\vec{\mbox{rot}} #1}
+\newcommand{\curl}[1]{\mbox{curl}\, #1}
+
+% Large bracket and parentheses commands
+\newcommand{\bpr}{\big )}
+\newcommand{\bpl}{\big (}
+
+\newcommand{\Bpr}{\Big )}
+\newcommand{\Bpl}{\Big (}
+
+\newcommand{\bbr}{\big ]}
+\newcommand{\bbl}{\big [}
+
+\newcommand{\Bbr}{\Big ]}
+\newcommand{\Bbl}{\Big [}
+
+% Vectors and Matrices
+\newcommand{\twovecp}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\newcommand{\threevecp}[3]{\begin{pmatrix} #1 \\ #2 \\ #3 \end{pmatrix}}
+
+\newcommand{\twovecb}[3][.15in]{\begin{bmatrix} #2 \\[#1] #3 \end{bmatrix}}
+\newcommand{\threevecb}[3]{\begin{bmatrix} #1 \\ #2 \\ #3 \end{bmatrix}}

@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, multicol, hyperref, fvextra, csquotes, wrapfig, minted}
+\usepackage{graphicx}
+
+\hypersetup{
+     colorlinks=true,
+    %hidelinks=true, 
+    linkcolor=blue,
+    citecolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+}
+
+\graphicspath{ {./images/} }
+
+\setlength{\parindent}{0em}
+\setlength{\parskip}{1.1em}
+
+\title{Fundamental Mode}
+
+\begin{document}
+\input{commands.tex}
+
+I'm writing this to communicate a subtle fact I recently encountered.  I was attempting to form the fields from our modes that we were finding using our techniques.  As I've discussed with you already, it wasn't immediately clear how to do this, so I went to Marcuse's textbook, where he has a writeup of finding the exact modes for a cylindrical step index fiber.  When I used this writeup, I found a discrepency: the mode we found using our numerical methods did not generate a proper field.  When I implemented Marcuse's eigenvalue equations, the fields I found were correct.
+
+However, it turns out that there is a subtle way in which what we were doing was correct, at least correct as an approximation. 
+
+The solutions for the $z$ components of the fields solved a separable differential equation in cylindrical coordinates: solutions were products of Bessel functions and sine and cosine functions of the form $\sin l\phi, \cos l\phi$ for $l$ an integer. We tend to group solutions based on the value of $l$.  When I first went to form the fields, I assumed that since our computed mode was radially symmetric that it had an $l$ value of zero.  When I found the mode with $l=0$ I got this:
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=.5\textwidth]{fun_new.png}
+\caption{Marcuse mode.}
+\label{Hz01}
+\end{center}
+\end{figure}
+
+Which is not the fundamental mode we computed, which looked like this:
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=.5\textwidth]{fun_og.png}
+\caption{Our mode.}
+\label{HE11 approx}
+\end{center}
+\end{figure}
+
+Also, the propagation constants were significantly different.
+
+Later, I looked for higher order modes, so I set $l=1$. I found the mode with the largest propagation constant for that $l$ value and got this for the longitudinal component:
+
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=.6\textwidth]{Hz11.png}
+\caption{HE11 longitudinal component ($H_z$)}
+\label{HE11 Hz}
+\end{center}
+\end{figure}
+
+which is fine.  But then I looked at the fields they generated and I saw that they looked like this:
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=.6\textwidth]{Exfield.png}
+\caption{Transverse Electric Field from HE11}
+\end{center}
+\end{figure}
+
+which was surprisingly polarized.  Also, the intensity profile of the transverse field looked a lot like the 'mode' that we had calculated.  When I plotted the intensity and deformed it I saw that they were essentially identical, see figure \eqref{xint}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=.7\textwidth]{xint.png}
+\caption{Intensity of Electric transverse field for HE11}
+\label{xint}
+\end{center}
+\end{figure}
+
+The modes we have been finding are approximations to the transverse fields of what Marcuse calls the HE11 mode.  Reading further in Marcuse, he details that the HE11 mode is in fact the fundamental mode, that it is nearly linearly polarized and that its' longitudinal components are much smaller than its' transverse components.  This linear polarization is maintained for large difference in core and cladding refractive indices. 
+
+He shows that the $x$ and $y$ components of the fields nearly solve the same differential equation of interest as the $z$ component. The note in Reider that we require weak guidance and that the longitudinal component can be neglected are in line with the approximation from Marcuse. 
+
+It remains to be seen how good the approximate betas are compared to the true ones for higher gaps in refractive indices.  However, for the toy problems I've been working on with ncore = 1.48 and nclad = 1.45 the beta from HE11 and the beta we computed match very closely.  
+
+So our results are likely still very good for the fundamental mode.  For other modes, it's not clear that what we've been finding is correct.  The approximation given in Marcuse is only for the fundamental.  Furthermore, looking more at the exact modes from Marcuse, it's clear that a lot of what shows up in our computations are pieces of fields. 
+\newpage
+For example, we often see the 'mode' in figure \eqref{Ex} appear in our computations, and based on our naming conventions we called it LP11. Note that while similar to the function appearing in \eqref{HE11 Hz}, the function appearing below is smooth at the core cladding interface while the other is not.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=.5\textwidth]{Ex.png}
+\caption{Electric field x component for TE01}
+\label{Ex}
+\end{center}
+\end{figure}
+
+However, the figure in fact shows one of the cartesian components of the field associated with what Marcuse calls TE01, a field with no $E_z$ component and whose $H_z$ component is the 'fringed' mode pictured in figure \eqref{Hz01}.  The exact beta for this mode is $\beta_{exact} = 18.365350533981125$ , whereas the beta found computationally is $\beta_{approx} = 18.36534933, $ which is clearly still quite good.
+
+But I think here is where your statements about finding components separately comes in.  The transverse field of the above mode is circular for the $E$ field and radial for the $H$ field.  When we use our computational method, the x and y components come out as what looks to be separate modes, with the same intensities but oriented differently.  It would be easy to forget that in fact they go together to form the actual field, which is definitely not linearly polarized.
+
+\end{document}
